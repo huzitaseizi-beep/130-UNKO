@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#132b40">
+<title>130号車 運行記録 Ver.0.7</title>
+<style>
+:root{color-scheme:light;--navy:#132b40;--blue:#2665a1;--bg:#eef2f5;--line:#d8e1e8;--ink:#172938;--muted:#526776;--green:#18734d;--yellow:#946200;--red:#b42336;--gray:#596977}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-size:16px;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans",sans-serif;line-height:1.5}button,input,textarea,select{font:inherit;color:inherit}button,input,select,textarea{border:1px solid #b6c7d2;border-radius:10px;background:#fff;padding:11px;max-width:100%;min-width:0}button{font-weight:700;cursor:pointer;min-height:46px;touch-action:manipulation}button:active{transform:translateY(1px)}button:focus-visible,a:focus-visible{outline:3px solid #f0a10b;outline-offset:2px}button:disabled{opacity:.48;cursor:default;transform:none}input:not([type=checkbox]),textarea,select{width:100%}textarea{min-height:68px;resize:vertical}label{display:block;font-weight:600;font-size:14px;margin:11px 0 5px}label input,label select,label textarea{display:block;margin-top:5px;font-weight:400;font-size:16px}label input[type=checkbox]{display:inline;margin-right:7px}h1,h2,h3,p{margin:0}h1{font-size:19px;letter-spacing:.02em}h2{font-size:19px;margin-bottom:11px}h3{font-size:16px;margin:14px 0 8px}p+ p{margin-top:7px}small,.muted{font-size:13px;color:var(--muted)}.head{position:sticky;top:0;z-index:5;background:var(--navy);padding:10px 14px 10px;color:white;padding-top:max(10px,env(safe-area-inset-top));box-shadow:0 2px 8px #1023332c}.head-inner{max-width:760px;margin:auto}.brand{display:flex;align-items:center;justify-content:space-between;gap:6px}.ver{font-size:12px;padding:3px 7px;border:1px solid #7890a3;border-radius:6px;color:#e0ecf6;white-space:nowrap}.state{margin-top:7px;padding:9px 12px;background:#213e56;border-radius:11px;display:flex;justify-content:space-between;align-items:center;gap:6px}.state b{font-size:25px;line-height:1.2;font-variant-numeric:tabular-nums}.state span{font-size:13px}.meta{display:flex;justify-content:space-between;gap:6px;font-size:11px;margin-top:6px;color:#deeaf1;flex-wrap:wrap}.nav-wrap{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:var(--head,118px);z-index:4}.nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;max-width:760px;margin:auto;padding:5px 8px}.nav button{font-size:13px;min-height:40px;padding:4px;border-color:transparent;color:#425666}.nav button.on{background:#e3eef9;border-color:#b3d0e9;color:#154f83}main{max-width:760px;margin:auto;padding:12px 12px 38px}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:12px;box-shadow:0 2px 7px #142b4010}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px}.section-head h2{margin:0}.btn-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.btn-grid button{height:65px;line-height:1.25;white-space:normal;font-size:17px}.btn-grid button.active{background:#d4e9ff;border:2px solid #2665a1;color:#154a78}.btn-grid button.start,.primary{background:#245f99;color:white;border-color:#245f99}.btn-grid button.end{background:#fff1f0;color:#9e2434;border-color:#e4a7af}.btn-grid button.ferry{background:#e6f2f8;color:#124c69;border-color:#a9ccde}.btn-grid button.break{background:#e4f7ef;color:#176748;border-color:#8cc7ae}.btn-grid button.active{box-shadow:inset 0 0 0 2px #245f99}.btn-grid button span{display:block;font-weight:400;font-size:11px;margin-top:4px}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.row>*{flex:1;min-width:0}.row .compact{flex:0 0 auto}.divider{border-top:1px solid var(--line);margin:13px 0}.notice{padding:10px 12px;background:#f2f6fa;border-left:4px solid #7b9ab3;border-radius:6px;margin:8px 0;font-size:13px}.green,.yellow,.red,.gray{border-left:4px solid currentColor;padding:10px 11px;border-radius:7px;margin:9px 0}.green{color:var(--green);background:#e9f7f0}.yellow{color:var(--yellow);background:#fff5db}.red{color:var(--red);background:#fdebed}.gray{color:var(--gray);background:#f0f3f5}.flag{font-size:13px;font-weight:800}.meter{height:9px;background:#d9e3eb;border-radius:99px;overflow:hidden;margin:7px 0}.meter i{display:block;height:100%;background:#4175ac}.meter i.green{background:#218352;margin:0;padding:0;border:0}.meter i.yellow{background:#df9b0b;margin:0;padding:0;border:0}.meter i.red{background:#c83a49;margin:0;padding:0;border:0}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.metric{border:1px solid var(--line);padding:9px;border-radius:9px;background:#f8fafb}.metric strong{font-size:19px;display:block;overflow-wrap:anywhere}.metric small{display:block}.item{padding:11px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.item:first-of-type{border-top:0}.item .row{justify-content:space-between}.item b{font-size:16px}.item button,.item a{font-size:13px;min-height:37px;padding:7px 10px}.item a,a{color:#195e97}.listtime{font-variant-numeric:tabular-nums;font-size:14px}.tag{display:inline-block;border-radius:5px;padding:2px 7px;background:#e9f0f6;font-size:12px;font-weight:600}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{border-bottom:1px solid var(--line);text-align:left;padding:7px 4px;white-space:nowrap}th{color:var(--muted);font-weight:600}td:last-child{text-align:right}.key-value{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:7px 0}.key-value:last-child{border:0}.key-value b{text-align:right}.timepick{display:grid;grid-template-columns:1.8fr 1fr 1fr;gap:6px}.timepick select,.timepick input{padding:9px 5px}.dialog-footer{display:flex;gap:8px;margin-top:16px}.dialog-footer button{flex:1}dialog{border:0;width:min(94vw,480px);max-height:88dvh;border-radius:15px;padding:17px;color:var(--ink);overflow:auto}dialog::backdrop{background:#0f1c2a88}.error{color:var(--red);font-weight:bold;margin:8px 0;white-space:pre-wrap}.empty{color:var(--muted);padding:10px 0}.bar-row{margin:9px 0}.bar-row .row{font-size:13px;justify-content:space-between}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.calendar button{font-size:12px;padding:4px 1px;min-height:42px;border-radius:6px}.calendar button.holiday{color:#ad2635;background:#fff0ef}.calendar button.chosen{outline:2px solid #245f99}.calendar button.recorded{border-bottom:3px solid #245f99}.calendar span{text-align:center;font-size:11px}.sr{position:absolute;clip:rect(0,0,0,0)}.footer{font-size:12px;color:var(--muted);text-align:center;margin:16px}.nowrap{white-space:nowrap}
+@media(max-width:360px){.nav button{font-size:11px}.btn-grid button{font-size:15px}.card{padding:12px}.state b{font-size:22px}.head{padding-left:9px;padding-right:9px}.metric strong{font-size:17px}}
+
+.metric strong{font-size:23px;font-weight:800}.metric small,.muted{color:#344b5d}.btn-grid button{min-height:66px;font-weight:750}.btn-grid button.active{background:#075d40!important;color:white!important;border:3px solid #053d2b}.flag{font-weight:800}.green{color:#075d40}.yellow{color:#714500}.red{color:#a31528}.gray{color:#394957}.metric{min-width:0;overflow-wrap:anywhere} .state b{font-size:30px}
+</style>
+</head>
+<body>
+<header class="head" id="head"><div class="head-inner"><div class="brand"><h1>130号車 運行記録</h1><span class="ver">Ver.0.7</span></div><div class="state"><div><span id="stateLabel">記録を準備中</span><br><b id="stateTime">00:00:00</b></div><div style="text-align:right"><span id="ferryState">フェリー：未乗船</span><br><span id="tripState">運行区分：未設定</span></div></div><div class="meta"><span id="saved">保存状態を確認中</span><span>停車・安全確認後に操作</span></div></div></header>
+<div class="nav-wrap"><nav class="nav" id="nav" aria-label="画面切替"></nav></div>
+<main id="main"><section class="card"><h2>読み込み中</h2><p>操作画面が表示されない場合、HTMLをJavaScriptが動作するブラウザで開いてください。ファイルのプレビューだけでは操作できない場合があります。</p></section></main>
+<dialog id="dlg"></dialog>
+<noscript><section class="card">JavaScriptが無効です。HTMLを対応ブラウザで開いてください。</section></noscript>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), H=3600000,M=60000,D=86400000,JST=9*H, KEY='truck130-v07',OLD='truck130-v06';
+const TASKS=['運転','休憩','荷積み','荷卸し','待機','日常点検','その他作業'],WORK=TASKS.filter(x=>x!=='休憩'),INTERVAL=[...TASKS,'休息','フェリー'],EVENTS=['始業','終業','デジタコ開始','デジタコ終了','始業点呼','中間点呼','終業点呼','運行開始','運行終了'],TYPES=[...INTERVAL,...EVENTS],MT=['エンジンオイル交換','オイルエレメント交換','タイヤ交換・ローテーション','グリスアップ','車検・定期点検','故障・修理','その他の整備'], PAGES=['操作','時間管理','記録・編集','集計','業務日報','車両整備','設定','データ管理'];
+const now=()=>Date.now(),uid=()=>globalThis.crypto?.randomUUID?.()||String(now())+'-'+Math.random().toString(36).slice(2),clone=x=>JSON.parse(JSON.stringify(x)),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),num=x=>x===''||x==null?null:Number.isFinite(Number(x))?Number(x):null,pad=x=>String(x).padStart(2,'0'),date=t=>new Date(t+JST),day=t=>date(t).toISOString().slice(0,10),epoch=d=>Date.parse(d+'T00:00:00+09:00'),fmt=t=>t==null?'未終了':day(t)+' '+pad(date(t).getUTCHours())+':'+pad(date(t).getUTCMinutes()),clock=t=>t==null?'未確認':pad(date(t).getUTCHours())+':'+pad(date(t).getUTCMinutes()),dur=t=>{if(t==null||!Number.isFinite(t))return '要確認';t=Math.max(0,Math.floor(t/M));return Math.floor(t/60)+'時間'+pad(t%60)+'分'},stopwatch=t=>{t=Math.max(0,Math.floor(t/1000));return pad(Math.floor(t/3600))+':'+pad(Math.floor(t/60)%60)+':'+pad(t%60)},yen=n=>Number(n).toLocaleString('ja-JP')+'円',km=n=>n==null?'未確認':Number(n).toLocaleString('ja-JP')+' km',ordered=(rs)=>[...rs].sort((a,b)=>a.start-b.start||String(a.id).localeCompare(String(b.id))),over=(a,b,c,d)=>Math.max(0,Math.min(b,d)-Math.max(a,c)),isDate=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(epoch(x))&&day(epoch(x))===x,monthStart=t=>epoch(day(t).slice(0,7)+'-01'),monthEnd=t=>{let dt=date(monthStart(t));dt.setUTCMonth(dt.getUTCMonth()+1);return dt.getTime()-JST},weekStart=t=>epoch(day(t))-((date(t).getUTCDay()+6)%7)*D,validObject=x=>x&&typeof x==='object'&&!Array.isArray(x);
+function empty(){return {schema:7,records:[],maintenance:[],daily:{},audit:[],trips:[],favorites:[],holidays:{},rules:{},settings:{normalHours:null,gps:false,region:'未設定',vehicle:'130',calendarConfirmed:false},saved:null}}
+let db=empty(),storageOK=true,loadError='',oldAvailable=false,restorePending=null,page='操作',selected=day(now()),period='日',reportTab='日報',aggMode='暦日',aggRegion='すべて',reportDraft=null,maintVehicle='130',storageMessage='';
+function validRecord(r){return validObject(r)&&typeof r.id==='string'&&r.id.length>0&&typeof r.type==='string'&&Number.isFinite(r.start)&&Math.abs(r.start)<8640000000000000&&(r.end===null||Number.isFinite(r.end)&&r.end>=r.start&&Math.abs(r.end)<8640000000000000)}
+function safeMap(x){const o={};if(validObject(x))for(const [k,v] of Object.entries(x))if(!['__proto__','constructor','prototype'].includes(k))o[k]=v;return o}
+function normalize(x){
+ if(!validObject(x)||!Array.isArray(x.records)||!x.records.every(validRecord)||!Array.isArray(x.maintenance)||!x.maintenance.every(r=>validObject(r)&&typeof r.id==='string')||!validObject(x.daily)||!Array.isArray(x.audit)||![undefined,5,6,7].includes(x.schema))throw Error('運行記録・整備・日報・修正履歴の形式が一致しません。');
+ let o=empty();o.records=x.records.map(r=>({...r,place:String(r.place??'')}));o.maintenance=x.maintenance.map(r=>({...r,vehicle:String(r.vehicle??'130')}));for(const [k,v] of Object.entries(x.daily))if(isDate(k)&&validObject(v)){if(v.cargo!=null&&(!Array.isArray(v.cargo)||!v.cargo.every(q=>validObject(q)&&typeof q.id==='string'))||v.stops!=null&&(!Array.isArray(v.stops)||!v.stops.every(q=>validObject(q)&&typeof q.id==='string')))throw Error('日報 '+k+' の明細形式が不正です。');o.daily[k]={...v};}else throw Error('日報の日付・内容が不正です。');
+ o.audit=x.audit.filter(validObject);for(const k of ['trips','favorites']){if(x[k]!=null&&(!Array.isArray(x[k])||!x[k].every(v=>validObject(v)&&typeof v.id==='string')))throw Error(k+'の形式が不正です');o[k]=x[k]??[];if(k==='trips'&&o[k].some(t=>!Number.isFinite(t.start)||(t.end!==null&&(!Number.isFinite(t.end)||t.end<t.start))))throw Error('本州便の開始・終了が不正です。')}
+ o.holidays=safeMap(x.holidays);o.rules=safeMap(x.rules);o.settings={...o.settings,...safeMap(x.settings)};o.saved=Number.isFinite(x.saved)?x.saved:null;for(const k of ['records','maintenance','trips','favorites'])if(new Set(o[k].map(v=>v.id)).size!==o[k].length)throw Error(k+'内でIDが重複しています');return o
+}
+let raw=null;try{raw=localStorage.getItem(KEY);oldAvailable=!!localStorage.getItem(OLD);if(!raw){localStorage.setItem(KEY,JSON.stringify(db));localStorage.removeItem(KEY)}}catch(e){storageOK=false;storageMessage='保存領域が利用できません。記録はメモリに保持、JSONの退避が必要。'}if(raw!=null){try{db=normalize(JSON.parse(raw))}catch(e){storageOK=false;loadError='既存データの読み込みに失敗しました。上書きを防ぐため保存を停止しています。バックアップから確認してください。';}}
+function updateSaved(){ $('saved').textContent=loadError?'保存停止：要確認':!storageOK?'⚠ 保存失敗・JSON退避を':db.saved?'保存成功 '+fmt(db.saved):'まだ記録なし';if(storageMessage)$('saved').title=storageMessage}
+function persist(redraw=true){if(loadError){alert(loadError);return false}let t=now(),old=db.saved;db.saved=t;try{localStorage.setItem(KEY,JSON.stringify(db));storageOK=true;storageMessage='';}catch(e){db.saved=old;storageOK=false;storageMessage=String(e);alert('端末への保存に失敗しました。データ管理からJSONを退避してください。')}updateSaved();if(redraw)render();else tick();return storageOK}
+const active=()=>ordered(db.records.filter(r=>TASKS.includes(r.type)&&r.end==null)).at(-1),rest=()=>ordered(db.records.filter(r=>r.type==='休息'&&r.end==null)).at(-1),ferry=()=>ordered(db.records.filter(r=>r.type==='フェリー'&&r.end==null)).at(-1),tripOpen=()=>db.trips.filter(t=>t.end==null).sort((a,b)=>a.start-b.start).at(-1);
+function log(reason,before,after){db.audit.push({id:uid(),at:now(),reason,before:before==null?null:clone(before),after:after==null?null:clone(after)})}
+function add(type,t=now(),end=null,extras={}){const r={id:uid(),type,start:t,end,place:'',region:db.settings.region,...extras};db.records.push(r);return r}
+function close(r,t,why){if(!r)return;if(t<r.start)throw Error('終了が開始より前です。記録を編集してください。');r.end=t;if(why)r.closeReason=why}
+function closeTask(t,why){close(active(),t,why)}
+function getShifts(rs=db.records, until=now()){
+  let result=[],s=null,provisional=null;
+  for(const r of ordered(rs.filter(r=>['始業','運行開始','運行終了','終業'].includes(r.type)))){
+    if(r.type==='始業'||r.type==='運行開始'){
+      if(s&&provisional!=null){s.end=provisional;s.provisional=true;result.push(s);s=null;provisional=null}
+      if(!s)s={id:r.id,start:r.start,end:null,region:r.region??'未設定',formal:r.type==='始業',provisional:false};
+      else if(r.type==='始業'&&!s.formal){s.formal=true;s.start=Math.min(s.start,r.start)}
+      else if(r.type==='始業'&&s.formal){s.end=r.start;s.provisional=true;s.incomplete=true;result.push(s);s={id:r.id,start:r.start,end:null,region:r.region??'未設定',formal:true,provisional:false}}
+    }else if(s&&r.type==='運行終了'){provisional=r.start}
+    else if(s&&r.type==='終業'){s.end=r.start;s.provisional=false;result.push(s);s=null;provisional=null}
+  }
+  if(s){s.end=provisional;s.provisional=provisional!=null;result.push(s)}
+  return result.filter(s=>s.start<=until&&(s.end==null||s.end>=s.start))
+}
+function openShift(){let s=getShifts().at(-1);return s&&s.end==null?s:null}
+function lastEvent(t){return ordered(db.records.filter(r=>r.type===t)).at(-1)}
+function doAction(type){
+ if(loadError)return alert(loadError);let t=now(),gpsId=null;
+ try{
+ if(TASKS.includes(type)){
+   if(rest()||!openShift())return alert('始業または運行開始を先に記録してください。休息中は作業を開始できません。');
+   if(active()?.type===type){closeTask(t,'同じ作業ボタンで終了');persist();return}
+   closeTask(t,'次の作業開始');const r=add(type,t);
+   persist();if(['荷積み','荷卸し'].includes(type)&&db.settings.gps)captureGPS(r.id);return
+ }else if(type==='始業・下船'){
+   if(!ferry()||openShift())return alert('終業済みの乗船中のみ使用できます。');
+   close(rest(),t,'次回始業');close(ferry(),t,'下船');gpsId=add('始業',t,t).id;
+ }else if(type==='始業'){
+   if(openShift())return alert('すでに始業中です。記録・編集から確認してください。');
+   close(rest(),t,'次回始業');gpsId=add(type,t,t).id
+ }else if(type==='運行開始'){
+   if(!openShift())close(rest(),t,'次回運行開始');
+   let a=lastEvent('運行開始'),b=lastEvent('運行終了');if(a&&(!b||a.start>b.start)&&openShift())return alert('運行開始は記録済みです。');
+   add(type,t,t)
+ }else if(type==='運行終了'){
+   if(!openShift())return alert('始業・運行開始がありません。');
+   closeTask(t,'運行終了');add(type,t,t);if(!rest())add('休息',t,null,{automatic:true})
+ }else if(type==='終業'){
+   let s=getShifts().at(-1);if(!s||s.end!=null&&!s.provisional)return alert('終業対象の勤務がありません。');
+   closeTask(t,'終業');let r=rest();if(r){let before=clone(r);r.start=t;log('終業時刻を休息開始に反映（運行終了後の休息候補を調整）',before,r)}else add('休息',t,null,{automatic:true});gpsId=add(type,t,t).id
+ }else if(type==='作業終了'){if(!active())return alert('計測中の作業がありません。');closeTask(t,'作業終了')}
+ else if(type==='フェリー乗船'){if(ferry())return alert('すでに乗船中です。');add('フェリー',t)}
+ else if(type==='フェリー下船'){if(!ferry())return alert('乗船記録がありません。');close(ferry(),t,'下船')}
+ else{
+   if(!openShift()&&!rest())return alert('先に始業を記録してください。');
+   const s=getShifts().at(-1);if(s&&s.end!=null&&!s.provisional)return alert('終業済みです。記録忘れは編集・追記から追加してください。');
+   if(s&&db.records.some(r=>r.type===type&&r.start>=s.start&&type!=='中間点呼'))return alert(type+'は記録済みです。');
+   add(type,t,t)
+ }
+ persist();if(gpsId&&db.settings.gps)captureGPS(gpsId)
+ }catch(e){alert(e.message)}
+}
+function syncLocation(r){
+ let d=day(r.start),x=reportFrom(db.daily[d],d);let place=r.place||'住所未確認';
+ if(r.type==='始業'&&!x['出発地']&&place!=='住所未確認')x['出発地']=place;
+ if(r.type==='終業')x['帰着地']=place;
+ if(['荷積み','荷卸し'].includes(r.type)){let p=x.stops.find(p=>p.id===r.id);if(!p){p={id:r.id,kind:r.type==='荷積み'?'積込':'納品',name:'',address:'',qty:'',note:'',cargoId:''};x.stops.push(p)}if(!p.address||p.address==='住所未確認')p.address=place;p.gps=r.gps;}
+ db.daily[d]=x;
+}
+async function resolveAddress(id){let r=db.records.find(x=>x.id===id);if(!r?.gps||r.place&&r.place!=='住所未確認'||!db.settings.gps)return;try{let g=r.gps;let res=await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&accept-language=ja&lat='+encodeURIComponent(g.lat)+'&lon='+encodeURIComponent(g.lon),{signal:AbortSignal.timeout(10000)});if(!res.ok)throw Error('住所検索失敗');let j=await res.json();r=db.records.find(x=>x.id===id);if(!r||r.place&&r.place!=='住所未確認'||!j.display_name)return;let before=clone(r);r.place=j.display_name;delete r.gpsError;syncLocation(r);log('GPS住所取得',before,r);persist(false);if(page==='操作'||page==='記録・編集')render()}catch(e){}}
+function captureGPS(id){let r=db.records.find(x=>x.id===id);if(!r)return;r.place=r.place||'住所未確認';syncLocation(r);persist(false);if(!navigator.geolocation)return;
+ navigator.geolocation.getCurrentPosition(p=>{let r=db.records.find(x=>x.id===id);if(!r)return;let before=clone(r);r.gps={lat:p.coords.latitude,lon:p.coords.longitude,accuracy:p.coords.accuracy,at:now()};syncLocation(r);log('GPS取得',before,r);persist(false);resolveAddress(id)},()=>{let r=db.records.find(x=>x.id===id);if(r){r.gpsError='GPS未取得・場所要確認';persist(false)}},{enableHighAccuracy:false,timeout:9000,maximumAge:0})
+}
+window.addEventListener('online',()=>{let pending=db.records.filter(r=>r.gps&&(!r.place||r.place==='住所未確認'));pending.slice(0,20).forEach((r,i)=>setTimeout(()=>resolveAddress(r.id),i*1500))});
+function regionOf(r){return r.region&&r.region!=='未設定'?r.region:(db.daily[day(r.start)]?.['区分']||'未設定')}
+function rEnd(r,t=now()){return r.end==null?t:r.end}
+function present(rs,a,b){return rs.filter(r=>INTERVAL.includes(r.type)?r.start<b&&rEnd(r)>a:r.start>=a&&r.start<b)}
+function segments(rs,a,b){return rs.map(r=>[Math.max(a,r.start),Math.min(b,rEnd(r))]).filter(([s,e])=>e>s).sort((a,b)=>a[0]-b[0])}
+function union(segs){let result=[];for(const s of segs){let p=result.at(-1);if(p&&s[0]<=p[1])p[1]=Math.max(p[1],s[1]);else result.push([...s])}return result}
+function duration(segs){return segs.reduce((s,[a,b])=>s+b-a,0)}
+function sum(rs,type,a=-Infinity,b=Infinity){return duration(union(segments(rs.filter(r=>r.type===type),a,b)))}
+function nighttime(segs){let n=0;for(let [a,b] of segs){for(let p=epoch(day(a));p<b;p+=D)n+=over(a,b,p,p+5*H)+over(a,b,p+22*H,p+D)}return n}
+function stats(a,b,region='すべて',mode='暦日',rs=db.records){
+ let all=getShifts(rs), sh=all.filter(s=>region==='すべて'||s.region===region||regionOf({start:s.start,region:s.region})===region);
+ let included=mode==='運行単位'?sh.filter(s=>s.start>=a&&s.start<b):sh.filter(s=>over(s.start,s.end??now(),a,b)>0);
+ let windows=union(included.map(s=>mode==='運行単位'?[s.start,s.end??now()]:[Math.max(a,s.start),Math.min(b,s.end??now())]).filter(([x,y])=>y>x));
+ // 暦日別は勤務未確認の作業時間も集計し、拘束時間と別表示
+ let scoped=rs.filter(r=>region==='すべて'||regionOf(r)===region);
+ let intervalWindows=mode==='運行単位'?windows:[[a,b]], pick=types=>union(intervalWindows.flatMap(([x,y])=>segments(scoped.filter(r=>types.includes(r.type)),x,y)));
+ let binding=duration(windows),workSeg=pick(WORK),work=duration(workSeg),breaks=duration(pick(['休憩'])),drive=duration(pick(['運転'])),resting=duration(pick(['休息'])),boat=duration(pick(['フェリー']));
+ let knownWithin=duration(union(windows.flatMap(([x,y])=>segments(scoped.filter(r=>TASKS.includes(r.type)),x,y))));
+ let outside=work-duration(union(windows.flatMap(([x,y])=>segments(scoped.filter(r=>WORK.includes(r.type)),x,y))));
+ let gap=Math.max(0,binding-knownWithin);let days=Object.entries(db.daily).filter(([k,v])=>k>=day(a)&&k<day(b)&&(region==='すべて'||v['区分']===region));
+ let workdays=new Set(included.map(x=>day(x.start)));let holidays=Object.keys(db.holidays).filter(k=>isDate(k)&&k>=day(a)&&k<day(b)&&db.holidays[k]==='休日');
+ let distance=days.reduce((s,[k,v])=>s+(dailyDistance(v)??0),0),distanceCount=days.filter(([k,v])=>dailyDistance(v)!=null).length;
+ let allowance=days.reduce((s,[k,v])=>s+Number(v.trip||0),0),lodging=days.reduce((s,[k,v])=>s+Number(v.stay||0),0);
+ let normal=num(db.settings.normalHours),extra=0,holidayWork=0,extraReady=normal!=null&&db.settings.calendarConfirmed&&gap===0&&outside<=0&&included.every(s=>s.formal&&!s.provisional&&!s.incomplete&&s.end!=null)&&!boat&&region==='すべて'&&mode==='暦日';
+ if(extraReady){for(let p=epoch(day(a));p<b;p+=D){const dd=day(p),w=duration(union(segments(scoped.filter(r=>WORK.includes(r.type)),p,p+D)));if(w&&db.holidays[dd]==null){extraReady=false;break}if(db.holidays[dd]==='休日')holidayWork+=w;else extra+=Math.max(0,w-normal*H)}}
+ return {binding,work,breaks,drive,resting,boat,gap,outside,included,workdays:workdays.size,holidays:holidays.length,night:nighttime(workSeg),distance,distanceCount,allowance,lodging,extra:extraReady?extra:null,holidayWork:extraReady?holidayWork:null,types:Object.fromEntries(TASKS.map(t=>[t,duration(pick([t]))]))}
+}
+function continuous(s,until=now()){
+ if(!s)return {total:null,breakSum:0,unknown:true,max:null};
+ let end=s.end??until,rs=ordered(db.records.filter(r=>TASKS.includes(r.type)&&r.start<end&&rEnd(r,until)>s.start));let n=0,max=0,stopped=0,unknown=false,last=s.start;
+ for(const r of rs){let a=Math.max(r.start,s.start),b=Math.min(rEnd(r,until),end);if(b<=a)continue;if(a>last+M||a<last){unknown=true}last=Math.max(last,b);
+ if(r.type==='運転'){n+=b-a;max=Math.max(max,n)}
+ else if(r.type==='休憩'){if(b-a>=10*M)stopped+=b-a;if(stopped>=30*M){n=0;stopped=0}}
+ // 荷役や待機は休憩として自動カウントしない
+ }
+ if(last<end-M)unknown=true;return {total:n,breakSum:stopped,unknown,max}
+}
+function dailyDistance(v){let a=num(v.odoStart),b=num(v.odoEnd);if(a!=null&&b!=null&&b>=a)return b-a;let n=num(v['走行距離']);return n!=null&&n>=0?n:null}
+function latestOdo(before=Infinity,vehicle='130'){let vals=Object.entries(db.daily).filter(([k,v])=>epoch(k)<before&&String(v.vehicle??'130')===vehicle&&num(v.odoEnd)!=null).sort((a,b)=>a[0].localeCompare(b[0]));let d=vals.at(-1);return d?{date:d[0],value:num(d[1].odoEnd)}:null}
+function mapLink(q,g){if(g&&Number.isFinite(g.lat)&&Number.isFinite(g.lon))q=g.lat+','+g.lon;if(!q||q==='住所未確認')return '';return '<a href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(q)+'" target="_blank" rel="noopener">Googleマップ</a>'}
+function btn(t,cls='',sub=''){let on=active()?.type===t||t==='フェリー乗船'&&!!ferry();return '<button type="button" class="'+cls+(on?' active':'')+'" data-action="record" data-type="'+esc(t)+'">'+esc(t)+(sub?'<span>'+esc(sub)+'</span>':'')+'</button>'}
+function metric(l,v,sub=''){return '<div class="metric"><small>'+esc(l)+'</small><strong>'+esc(v)+'</strong>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</div>'}
+function kv(l,v){return '<div class="key-value"><span>'+esc(l)+'</span><b>'+esc(v)+'</b></div>'}
+function flag(color,title,reason,ratio){return '<div class="'+color+'"><div class="flag">'+({green:'緑・目安内',yellow:'黄・注意',red:'赤・基準超過／要対応',gray:'灰・要確認'}[color])+'　'+esc(title)+'</div><p>'+esc(reason)+'</p>'+ (Number.isFinite(ratio)?'<div class="meter"><i class="'+color+'" style="width:'+Math.max(0,Math.min(100,ratio*100))+'%"></i></div>':'')+'</div>'}
+function button(label,act,attrs='',cls=''){return '<button type="button" class="'+cls+'" data-action="'+act+'" '+attrs+'>'+esc(label)+'</button>'}
+function sel(id,opts,value){return '<select id="'+id+'">'+opts.map(o=>{const [v,l]=Array.isArray(o)?o:[o,o];return '<option value="'+esc(v)+'" '+(String(v)===String(value)?'selected':'')+'>'+esc(l)+'</option>'}).join('')+'</select>'}
+function inp(id,val,type='text',extra=''){return '<input id="'+id+'" type="'+type+'" value="'+esc(val)+'" '+extra+'>'}
+function labels(l,html){return '<label>'+esc(l)+html+'</label>'}
+function syncHeader(){let a=active()||rest(),s=getShifts().at(-1),state=a?(a.type==='休憩'&&now()-a.start>=4*H?'分割休息候補（要確認）':a.type+' 計測中'):s&&s.end==null?'勤務中・作業未選択':'作業未選択';$('stateLabel').textContent=state;$('stateTime').textContent=a?stopwatch(now()-a.start):s&&s.end==null?stopwatch(now()-s.start):'00:00:00';$('ferryState').textContent=ferry()?'乗船中 '+dur(now()-ferry().start):'フェリー：未乗船';$('tripState').textContent=tripOpen()?'本州便：継続中':'区分：'+db.settings.region;document.documentElement.style.setProperty('--head',$('head').offsetHeight+'px')}
+function tick(){syncHeader();if(page==='時間管理')renderMonitor();if(page==='操作'&&$('quick'))renderQuick()}
+function renderNav(){$('nav').innerHTML=PAGES.map(p=>'<button data-action="page" data-page="'+p+'" class="'+(p===page?'on':'')+'" aria-current="'+(p===page?'page':'false')+'">'+p+'</button>').join('')}
+function render(){renderNav();updateSaved();switch(page){case'操作':renderOps();break;case'時間管理':$('main').innerHTML='<div id="mon"></div>';renderMonitor();break;case'記録・編集':renderRecords();break;case'集計':renderSummary();break;case'業務日報':renderDaily();break;case'車両整備':renderMaintenance();break;case'設定':renderSettings();break;case'データ管理':renderData();break}syncHeader()}
+function renderQuick(){let s=getShifts().at(-1),r=rest();$('quick').innerHTML=s&&s.end==null?metric('現在の拘束（暫定）',dur(now()-s.start))+metric('運転累計',dur(sum(db.records,'運転',s.start,now()))):metric('休息開始',r?fmt(r.start):'未確認')+metric('休息計測',r?dur(now()-r.start):'未確認');const e=$('quickAlert');if(e){let c=continuous(s);e.innerHTML=s&&s.end==null&&now()-s.start>=13*H?flag('yellow','拘束時間：13時間以上','運行を安全に見直し、時間管理で条件を確認してください。'):s&&s.end==null&&c.total!=null&&c.total>=3.5*H?flag(c.total>=4*H?'red':'yellow','連続運転の目安',dur(c.total)+'。停車可能な安全な場所で中断。'):r&&now()-r.start<9*H?flag('gray','休息計測中','次の始業前に休息条件を確認してください。'):''}}
+function renderOps(){
+ $('main').innerHTML='<section class="card"><div class="section-head"><h2>始業・終業</h2><span class="tag">停車後に記録</span></div><div class="btn-grid">'+btn('始業','start','実際の勤務開始')+btn('日常点検')+btn('始業点呼')+btn('中間点呼')+btn('終業点呼')+btn('終業','end','休息計測開始')+btn('始業・下船','ferry','乗船中・終業済み専用')+'</div></section><section class="card"><h2>作業記録</h2><div class="btn-grid">'+btn('運転','start')+btn('休憩','break','30分を目安')+btn('荷積み')+btn('荷卸し')+btn('待機')+btn('その他作業')+btn('作業終了','end')+btn('フェリー乗船','ferry')+btn('フェリー下船','ferry')+'</div><p class="muted" style="margin-top:9px">同じ作業を再度押すと終了します。別の作業は前の作業を自動終了します。点呼・デジタコ・フェリーは独立。</p></section><section class="card"><h2>運行区分</h2><div class="row">'+sel('region',['未設定','道内','本州長距離'],db.settings.region)+button('区分を保存','region','','primary')+'</div><div class="divider"></div><div class="row">'+button('本州便開始','tripStart')+button('本州便終了','tripEnd')+'</div><p class="muted" style="margin-top:9px">本州便は出発から帰着までを別計測。日々の運行終了とは独立しています。</p></section><section class="card"><h2>現在の集計</h2><div class="metrics" id="quick"></div><div id="quickAlert"></div>'+button('時間管理を開く','page','data-page="時間管理"','primary')+'</section><section class="card"><h2>最新記録</h2>'+ordered(db.records).slice(-5).map(r=>'<div class="item"><b>'+esc(r.type)+'</b>　<span class="listtime">'+fmt(r.start)+(INTERVAL.includes(r.type)?' ～ '+(r.end==null?'計測中':fmt(r.end)):'')+'</span></div>').join('')+(db.records.length?'':'<p class="empty">記録はまだありません。</p>')+'</section>';renderQuick()
+}
+function renderMonitor(){
+ let el=$('mon');if(!el)return;let s=getShifts().at(-1),r=rest(),t=now(),b=s?.end??t,ss=s?stats(s.start,b,'すべて','暦日'):null,h=s?b-s.start:null,c=continuous(s),previous=s?ordered(db.records.filter(x=>x.type==='休息'&&x.end!=null&&x.end<=s.start)).at(-1):null,br=s?sum(db.records,'休憩',s.start,b):0,dr=s?sum(db.records,'運転',s.start,b):0,split=s?db.records.filter(x=>x.type==='休憩'&&x.start>=s.start&&x.start<b&&rEnd(x)-x.start>=4*H):[];
+ let uncertain=!s||!s.formal||s.provisional||s.incomplete||!!(ss?.boat)||ss?.gap>0||ss?.outside>0;
+ let color=!s?'gray':h>15*H?(uncertain?'yellow':'red'):h>=13*H?'yellow':uncertain?'gray':'green';
+ let msg=!s?'始業・運行開始を記録してください。':dur(h)+'／通常13時間、延長上限15時間を参照。'+(uncertain?' 始終業・未分類・フェリー等の確認が必要。':' 記録上の目安。');
+ let restBefore=previous?previous.end-previous.start:null, restOpen=r?t-r.start:null;
+ let lastTrip=tripOpen()||db.trips.slice().sort((a,b)=>b.start-a.start)[0];let shortInTrip=lastTrip&&db.records.some(x=>x.type==='休息'&&x.start>=lastTrip.start&&x.start<(lastTrip.end??t)&&x.end!=null&&x.end-x.start<9*H);
+ let w=weekStart(s?.start??t),weekSh=getShifts().filter(x=>x.start>=w&&x.start<w+7*D),over14=weekSh.filter(x=>(x.end??t)-x.start>14*H).length,over15=weekSh.filter(x=>(x.end??t)-x.start>15*H).length;
+ let a=monthStart(t),z=monthEnd(t),year=epoch(day(t).slice(0,4)+'-01-01'),yend=epoch((Number(day(t).slice(0,4))+1)+'-01-01'),ms=stats(a,z),ys=stats(year,yend),pair=stats(epoch(day(s?.start??t))-D,epoch(day(s?.start??t))+D),two=stats(w-7*D,w+7*D);
+ const limit=(val,max,label,note)=>flag(val>max?'red':val>=max*.9?'yellow':'gray',label,dur(val)+' / '+dur(max)+'。'+note,val/max);
+ el.innerHTML='<section class="card"><h2>時間管理モニター</h2><p class="muted">最新勤務・日本時間。暫定値は正式な適法判定ではありません。</p><div class="metrics">'+metric('拘束時間（幅）',s?dur(h):'要確認',s?.provisional?'運行終了時点・終業未確認':'始業～終業')+metric('累計運転',s?dur(dr):'要確認')+metric('休憩合計',s?dur(br):'要確認')+metric('連続運転（保守推計）',dur(c.total))+metric('13時間まで',s?dur(13*H-h):'要確認')+metric('次の運転中断目安',c.total!=null?dur(4*H-c.total):'要確認')+metric('15時間まで',s?dur(15*H-h):'要確認')+metric('連続運転残りの確認','4時間以内')+metric('休息開始',r?fmt(r.start):'計測なし')+metric('推奨終業目安',s?fmt(s.start+13*H):'要確認')+metric('次回始業の目安（11h）',r?fmt(r.start+11*H):'要確認')+'</div>'+flag(color,'拘束時間',msg,h==null?NaN:h/(15*H))+flag(c.total==null?'gray':c.total>=4*H?'red':c.total>=3.5*H?'yellow':c.unknown?'gray':'green','連続運転',dur(c.total)+'・有効休憩累計 '+dur(c.breakSum)+'。10分以上の休憩の合計30分で区切る保守的目安。'+(c.unknown?' 未分類時間・重複等あり。':'')+' 4時間までに安全に中断。',c.total==null?NaN:c.total/(4*H))+(r?flag(restOpen>=11*H?'gray':'yellow','休息を計測中',dur(restOpen)+'。実際に拘束から解放されているか確認。9時間時刻 '+fmt(r.start+9*H)+' / 11時間時刻 '+fmt(r.start+11*H)+(shortInTrip?' / 12時間時刻 '+fmt(r.start+12*H):''),restOpen/(11*H)):previous?flag(restBefore<9*H?'red':restBefore<11*H?'yellow':'gray','前回休息',dur(restBefore)+'。長距離・フェリー特例は自動適用しません。'):flag('gray','休息','前回終業・次回始業が未確認。'))+flag('gray','分割休息',split.length?split.map(x=>fmt(x.start)+'／'+dur(rEnd(x)-x.start)).join('、')+'。4時間到達時に候補化。3時間以上、合計・回数・必要性等は要確認。':'連続休憩が4時間に達すると候補。待機は休息にしない。')+flag('gray','長距離・フェリー特例',((shortInTrip)?'本州便中に9時間未満の休息記録あり。帰着後12時間休息の適用条件を確認。':'週すべて450km以上、住所地外、回数等の適用条件は要確認。')+' フェリー中の労働・下船後の扱いも要確認。')+'</section><section class="card"><h2>期間の基準目安（全運行）</h2>'+flag(over15>2?'red':over15||over14>2?'yellow':'gray','週の延長回数','14時間超 '+over14+'回（できるだけ週2回以内）、15時間超 '+over15+'回。勤務単位の暫定集計、特例条件未確認。')+limit(pair.drive,18*H,'直近2暦日の運転（合計参考）','正式な2日平均は前後日の起算・全記録を照合。')+limit(two.drive,88*H,'前週＋今週の運転（合計参考）','正式な2週平均の対象期間・全記録を確認。')+limit(ms.binding,284*H,'月間拘束（暫定）','原則284時間。残り目安 '+dur(284*H-ms.binding)+'。例外は要確認。')+limit(ys.binding,3300*H,'年間拘束（暫定）','原則3,300時間。残り目安 '+dur(3300*H-ys.binding)+'。')+flag('gray','時間外労働','法定・所定区分、36協定、変形労働時間制、休日区分、全勤務の確認が必要。法令自動確定なし。')+'<p class="muted">公式資料：<a target="_blank" rel="noopener" href="https://driver-roudou-jikan.mhlw.go.jp/truck/notice">厚生労働省 トラック運転者の改善基準告示</a>（2026年12月28日参照）</p></section>'
+}
+function calendar(d){let a=epoch(d.slice(0,7)+'-01'),b=monthEnd(a),offset=date(a).getUTCDay();return '<div class="row" style="margin-bottom:8px">'+button('‹ 前月','month','data-delta="-1"')+'<b style="text-align:center">'+esc(d.slice(0,7))+'</b>'+button('翌月 ›','month','data-delta="1"')+'</div><div class="calendar">'+['日','月','火','水','木','金','土'].map(x=>'<span>'+x+'</span>').join('')+Array(offset).fill('<span></span>').join('')+Array.from({length:Math.round((b-a)/D)},(_,i)=>{let p=a+i*D,k=day(p),has=db.records.some(r=>r.start<p+D&&(INTERVAL.includes(r.type)?rEnd(r)>=p:r.start>=p));return '<button data-action="pickDay" data-day="'+k+'" class="'+(k===d?'chosen ':'')+(db.holidays[k]==='休日'?'holiday ':'')+(has?'recorded':'')+'">'+(i+1)+(db.holidays[k]==='休日'?'<br>休':db.holidays[k]==='出勤日'?'<br>勤':'')+'</button>'}).join('')+'</div>'}
+function dateBox(){return '<div class="row">'+inp('selectedDate',selected,'date')+button('今日','pickDay','data-day="'+day(now())+'"')+'</div>'}
+function recordItem(r){
+ let candidate=r.type==='休憩'&&rEnd(r)-r.start>=4*H,map=mapLink(r.place,r.gps);let place=r.place||'場所未確認';
+ return '<article class="item"><div class="row"><div><b>'+esc(candidate?'休憩・分割休息候補':r.type)+'</b> <span class="tag">'+esc(regionOf(r))+'</span></div><div style="flex:0">'+button('編集','editRecord','data-id="'+esc(r.id)+'"')+'</div></div><div class="listtime">'+fmt(r.start)+(INTERVAL.includes(r.type)?' ～ '+(r.end==null?'計測中':fmt(r.end))+'（'+dur(rEnd(r)-r.start)+'）':'')+'</div>'+(candidate?'<p class="muted">開始から計測。適用条件要確認。</p>':'')+'<p class="muted">'+esc(place)+(r.gps?' ／ GPS '+Number(r.gps.lat).toFixed(5)+', '+Number(r.gps.lon).toFixed(5):'')+(r.gpsError?' ／ '+esc(r.gpsError):'')+'</p>'+(map?'<p>'+map+'</p>':'')+(r.note?'<p>'+esc(r.note)+'</p>':'')+'</article>'
+}
+function renderRecords(){
+ let a=epoch(selected),b=a+D,rs=ordered(present(db.records,a,b));
+ $('main').innerHTML='<section class="card"><h2>カレンダー・過去記録</h2>'+dateBox()+calendar(selected)+'<p class="muted">下線：記録あり／赤：登録済み休日</p></section><section class="card"><div class="section-head"><h2>'+esc(selected)+' の記録</h2>'+button('＋ 追記','editRecord','','primary')+'</div>'+rs.map(recordItem).join('')+(!rs.length?'<p class="empty">記録なし</p>':'')+'</section><section class="card"><h2>修正履歴（最新50件）</h2>'+db.audit.slice(-50).reverse().map(x=>'<details class="item"><summary>'+esc(Number.isFinite(x.at)?fmt(x.at):'日時未確認')+'　'+esc(x.reason||'理由未確認')+'</summary><p class="muted">修正前</p><p>'+esc(JSON.stringify(x.before))+'</p><p class="muted">修正後</p><p>'+esc(JSON.stringify(x.after))+'</p></details>').join('')+(!db.audit.length?'<p class="empty">修正履歴なし</p>':'')+'</section>'
+}
+function timePick(id,t){let dt=date(t);return '<div class="timepick">'+inp(id+'d',day(t),'date')+sel(id+'h',Array.from({length:24},(_,i)=>[pad(i),pad(i)+'時']),pad(dt.getUTCHours()))+sel(id+'m',Array.from({length:60},(_,i)=>[pad(i),pad(i)+'分']),pad(dt.getUTCMinutes()))+'</div>'}
+function readTime(id){return Date.parse($(id+'d').value+'T'+$(id+'h').value+':'+$(id+'m').value+':00+09:00')}
+function dlg(title,body,save){let d=$('dlg');d.innerHTML='<h2>'+esc(title)+'</h2>'+body+'<p class="error" id="dialogErr" aria-live="polite"></p><div class="dialog-footer">'+button('取消','cancel')+'<button id="commit" class="primary">保存</button></div>';if(!d.open)d.showModal();$('commit').onclick=()=>{try{save();}catch(e){$('dialogErr').textContent=e.message}}}
+function editRecord(id){
+ let r=db.records.find(x=>x.id===id),t=r?.start??(selected===day(now())?now():epoch(selected)+8*H);
+ let opts=[...new Set([...TYPES,r?.type].filter(Boolean))];
+ dlg(r?'記録を編集':'記録を追記',r?'<p class="notice">変更前：'+esc(r.type)+' '+fmt(r.start)+' ～ '+fmt(r.end)+'</p>':'<p class="notice">開始・終了を選択。単発記録は開始と同時刻になります。</p>',()=>{}); 
+ let footer=$('dlg').querySelector('.dialog-footer'),err=$('dialogErr');err.insertAdjacentHTML('beforebegin',labels('種別',sel('etype',opts,r?.type??'運転'))+labels('開始 日付・時・分',timePick('st',t))+labels('終了 日付・時・分',timePick('en',r?.end??t))+'<label><input id="openEnd" type="checkbox" '+(r?.end===null?' checked':'')+'> 終了未確定（区間のみ）</label>'+labels('運行区分',sel('ereg',['未設定','道内','本州長距離'],r?regionOf(r):db.settings.region))+labels('市町村・町名／場所',inp('eplace',r?.place))+labels('備考',inp('enote',r?.note))+labels('修正・追記理由（必須）',inp('why','')));
+ $('commit').onclick=()=>{try{
+ let type=$('etype').value,start=readTime('st'),end=INTERVAL.includes(type)?($('openEnd').checked?null:readTime('en')):start,why=$('why').value.trim();
+ if(r&&Math.floor(r.start/M)*M===start)start=r.start;if(r&&r.end!=null&&Math.floor(r.end/M)*M===end)end=r.end;if(!INTERVAL.includes(type))end=start;
+ if(!Number.isFinite(start)||end!==null&&!Number.isFinite(end))throw Error('開始・終了の日付、時、分を選択してください。');
+ if(start>now()+M||end!=null&&end>now()+M)throw Error('未来の時刻は記録できません。開始・終了時刻を修正してください。');
+ if(end!=null&&end<start)throw Error('終了時刻が開始より前です。終了の日付・時・分を修正してください。');
+ if(!why)throw Error('修正・追記理由を入力してください。');
+ let x={...r,id:r?.id??uid(),type,start,end,region:$('ereg').value,place:$('eplace').value.trim(),note:$('enote').value.trim()};
+ let conflict=db.records.find(q=>q.id!==x.id&&((TASKS.includes(type)||type==='休息')&&(TASKS.includes(q.type)||q.type==='休息')||type==='フェリー'&&q.type==='フェリー')&&q.start<(end??Infinity)&&start<(q.end??Infinity));
+ if(conflict)throw Error('「'+conflict.type+'」 '+fmt(conflict.start)+' ～ '+fmt(conflict.end)+' と重複しています。開始・終了時刻を修正してください。');
+ if(EVENTS.includes(type)&&db.records.some(q=>q.id!==x.id&&q.type===type&&Math.abs(q.start-start)<M))throw Error('同じ種別・同じ分の単発記録が既にあります。既存記録を編集してください。');
+ if(!confirm('「'+type+'」 '+fmt(start)+' ～ '+fmt(end)+' を保存しますか？'))return;
+ log(why,r??null,x);if(r)Object.assign(r,x);else db.records.push(x);$('dlg').close();persist()
+ }catch(e){$('dialogErr').textContent=e.message}}
+}
+function periodBounds(){let a=epoch(selected),b=a+D;if(period==='週'){a=weekStart(a);b=a+7*D}else if(period==='月'){a=monthStart(a);b=monthEnd(a)}else if(period==='年'){a=epoch(selected.slice(0,4)+'-01-01');b=epoch((Number(selected.slice(0,4))+1)+'-01-01')}return[a,b]}
+function barRow(label,val,max){return '<div class="bar-row"><div class="row"><span>'+esc(label)+'</span><b style="text-align:right">'+esc(dur(val))+'</b></div><div class="meter"><i style="width:'+Math.min(100,Math.max(0,val/(max||1)*100))+'%"></i></div></div>'}
+function tripCard(tr){
+ let b=tr.end??now(),st=stats(tr.start,b),days=Object.entries(db.daily).filter(([k,v])=>v.tripId===tr.id),distance=days.reduce((s,[k,v])=>s+(dailyDistance(v)??0),0),fee=days.reduce((s,[k,v])=>s+Number(v.trip||0)+Number(v.stay||0),0),short=db.records.filter(r=>r.type==='休息'&&r.start>=tr.start&&r.start<b&&r.end!=null&&r.end-r.start<9*H).length;
+ return '<article class="item"><b>'+esc(tr.name||'本州長距離便')+'</b><p class="listtime">'+fmt(tr.start)+' ～ '+(tr.end?fmt(tr.end):'継続中')+'</p><div class="metrics">'+metric('運行全体の経過',dur(b-tr.start))+metric('拘束（暫定）',dur(st.binding))+metric('運転',dur(st.drive))+metric('休憩',dur(st.breaks))+metric('距離（紐付日報）',days.some(([k,v])=>dailyDistance(v)!=null)?km(distance):'未確認')+metric('日当・宿泊費（紐付）',yen(fee))+'</div>'+(short?flag('gray','9時間未満の休息あり',short+'回。帰着後の継続12時間休息条件を確認。'):'')+button('便情報を編集','editTrip','data-id="'+esc(tr.id)+'"')+'</article>'
+}
+function renderSummary(){
+ let [a,b]=periodBounds(),s=stats(a,b,aggRegion,aggMode),max=Math.max(1,s.binding,s.drive,s.work,s.breaks,s.resting,s.boat),days=[];
+ if(period==='日'){days=[{label:selected,a,b}]}else if(period==='週'){for(let p=a;p<b;p+=D)days.push({label:day(p).slice(5),a:p,b:p+D})}else if(period==='月'){for(let p=a;p<b;){let end=Math.min(b,weekStart(p)+7*D);days.push({label:day(p).slice(5)+'〜'+day(end-1).slice(5),a:p,b:end});p=end}}else{for(let p=a;p<b;){let end=monthEnd(p);days.push({label:day(p).slice(0,7),a:p,b:end});p=end}}
+ let table=days.map(d=>{let z=stats(d.a,d.b,aggRegion,aggMode);return '<tr><td>'+esc(d.label)+'</td><td>'+dur(z.binding)+'</td><td>'+dur(z.drive)+'</td><td>'+dur(z.work)+'</td><td>'+dur(z.breaks)+'</td><td>'+yen(z.allowance+z.lodging)+'</td></tr>'}).join('');
+ $('main').innerHTML='<section class="card"><h2>日・週・月・年集計</h2>'+dateBox()+'<div class="row" style="margin-top:8px">'+sel('period',['日','週','月','年'],period)+sel('aggMode',['暦日','運行単位'],aggMode)+sel('aggRegion',['すべて','道内','本州長距離','未設定'],aggRegion)+'</div><p style="margin-top:8px"><b>'+day(a)+' ～ '+day(b-1)+'</b></p><p class="muted">月末締め・週は月曜始まり。運行単位は始業日で全勤務の区間を集計。日当・距離は日報の日付で集計。</p><div class="metrics">'+metric('拘束（勤務幅・暫定）',dur(s.binding))+metric('実労働（記録分）',dur(s.work))+metric('運転',dur(s.drive))+metric('休憩',dur(s.breaks))+metric('休息（計測分）',dur(s.resting))+metric('フェリー（別計測）',dur(s.boat))+metric('深夜（22〜5時・記録分）',dur(s.night))+metric('未分類の勤務内時間',dur(s.gap))+metric('所定超過（参考）',dur(s.extra))+metric('登録休日の労働（参考）',dur(s.holidayWork))+metric('始業日数（記録分）',s.workdays+'日')+metric('登録済み休日数',s.holidays+'日')+metric('走行距離（記録分）',s.distanceCount?km(s.distance):'未確認')+metric('日当',yen(s.allowance))+metric('宿泊費',yen(s.lodging))+metric('費用合計',yen(s.allowance+s.lodging))+'</div>'+flag('gray','集計の確認',s.gap?'勤務内未分類 '+dur(s.gap)+'。実労働と残業の確定には不足。':'実労働は記録済み作業のみ。点呼は単発、フェリーは重複し得ます。')+(s.outside?flag('yellow','勤務外の作業記録',dur(s.outside)+'。始業・終業を確認してください。'):'')+barRow('拘束',s.binding,max)+barRow('運転',s.drive,max)+barRow('実労働',s.work,max)+barRow('休憩',s.breaks,max)+barRow('休息',s.resting,max)+barRow('フェリー',s.boat,max)+'</section><section class="card"><h2>期間内の内訳</h2><div class="table-wrap"><table><thead><tr><th>日／週／月</th><th>拘束</th><th>運転</th><th>労働</th><th>休憩</th><th>費用</th></tr></thead><tbody>'+table+'</tbody></table></div><p class="muted">集計の確認用。法令上の正式な拘束・時間外・休日労働はデジタコ等と照合。</p>'+button('集計CSV出力','exportSummary','','primary')+'</section><section class="card"><h2>本州便・全体集計</h2>'+db.trips.slice().sort((a,b)=>b.start-a.start).map(tripCard).join('')+(!db.trips.length?'<p class="empty">本州便開始・終了で登録できます。</p>':'')+'</section>'
+}
+function tripEdit(id,newTrip=false){
+ let tr=db.trips.find(x=>x.id===id),t=tr?.start??now();
+ dlg(newTrip?'本州便を開始':'本州便の編集',labels('便名',inp('trname',tr?.name??'本州長距離便'))+labels('開始',timePick('ts',t))+labels('終了',timePick('te',tr?.end??t))+'<label><input id="trOpen" type="checkbox" '+(!tr||tr.end==null?'checked':'')+'> 継続中（未帰着）</label>'+labels('理由（新規は任意）',inp('trWhy','')),()=>{
+ let start=readTime('ts'),end=$('trOpen').checked?null:readTime('te'),reason=$('trWhy').value.trim();
+ if(!Number.isFinite(start)||end!=null&&(!Number.isFinite(end)||end<start)||start>now()+M||end!=null&&end>now()+M)throw Error('開始・終了の日時を確認してください。');
+ if(tr&&!reason)throw Error('修正理由を入力してください。');if(db.trips.some(q=>q.id!==tr?.id&&q.start<(end??Infinity)&&start<(q.end??Infinity)))throw Error('別の便と重複しています。');
+ let x={...tr,id:tr?.id??uid(),name:$('trname').value.trim()||'本州長距離便',start,end};log(reason||'本州便開始',tr??null,x);if(tr)Object.assign(tr,x);else {db.trips.push(x);db.settings.region='本州長距離'}$('dlg').close();persist()
+ })
+}
+function tripEnd(){let tr=tripOpen();if(!tr)return alert('継続中の本州便がありません。');if(!confirm('本州便を帰着・終了として記録しますか？ 日々の勤務とは別記録です。'))return;let old=clone(tr);tr.end=now();log('本州便の帰着・終了',old,tr);persist()}
+function reportFrom(v,d){
+ let x=clone(v||{});x.vehicle=String(x.vehicle??'130');x['区分']=x['区分']||db.settings.region;x.stops=Array.isArray(x.stops)?x.stops:[];x.cargo=Array.isArray(x.cargo)?x.cargo:[];if(!v){let old=latestOdo(epoch(d),x.vehicle);if(old)x.odoStart=old.value;if(tripOpen()&&tripOpen().start<epoch(d)+D)x.tripId=tripOpen().id}return x
+}
+function reportFields(x){return labels('運行区分',sel('dRegion',['未設定','道内','本州長距離'],x['区分']))+labels('車両番号',inp('dVehicle',x.vehicle))+labels('本州便に紐付け',sel('dTrip',[['','未選択'],...db.trips.map(t=>[t.id,(t.name||'本州便')+' '+day(t.start)])],x.tripId||''))+labels('出発地',inp('dOrigin',x['出発地']))+labels('帰着地（GPS記録）',inp('dReturn',x['帰着地']))+labels('経由地・訪問先（自由記入）','<textarea id="dVia">'+esc(x['経由地'])+'</textarea>')+labels('積込先・品名・数量（旧版・自由記入）','<textarea id="dLoad">'+esc(x['積込先・品名・数量'])+'</textarea>')+labels('納品先（旧版・自由記入）','<textarea id="dDest">'+esc(x['納品先'])+'</textarea>')+'<div class="row">'+labels('出発メーター km',inp('odoStart',x.odoStart,'number','min="0" step="1"'))+labels('帰着メーター km',inp('odoEnd',x.odoEnd,'number','min="0" step="1"'))+'</div>'+labels('走行距離 km（メーター未入力時）',inp('distance',x['走行距離'],'text','inputmode="decimal"'))+labels('特記事項・ヒヤリハット','<textarea id="dNote">'+esc(x['特記事項'])+'</textarea>')+'<div class="row">'+labels('日当',sel('dAllowance',[[0,'なし'],[400,'片道400円'],[800,'往復800円']],x.trip??0))+labels('宿泊費（1日1回）',sel('dStay',[[0,'なし'],[3000,'3,000円']],x.stay??0))+'</div>'
+}
+function readReport(){
+ let x=reportDraft||reportFrom(db.daily[selected],selected);if(!$('dRegion'))return x;
+ let fields={'区分':'dRegion',vehicle:'dVehicle',tripId:'dTrip','出発地':'dOrigin','帰着地':'dReturn','経由地':'dVia','積込先・品名・数量':'dLoad','納品先':'dDest',odoStart:'odoStart',odoEnd:'odoEnd','走行距離':'distance','特記事項':'dNote',trip:'dAllowance',stay:'dStay'};
+ for(let [k,id] of Object.entries(fields))x[k]=$(id).value;
+ return x
+}
+function saveReport(){let x=readReport();let a=num(x.odoStart),b=num(x.odoEnd),d=num(x['走行距離']);if(a!=null&&a<0||b!=null&&b<0||a!=null&&b!=null&&b<a)return alert('帰着メーターは出発メーター以上にしてください。');if(x['走行距離']!==''&&(d==null||d<0)&&!(a!=null&&b!=null))return alert('走行距離は0以上の数字を入力してください。（旧版の文章は日報の特記事項へ移してください）');if(!x.vehicle.trim())return alert('車両番号を入力してください。');if(![0,400,800].includes(Number(x.trip))||![0,3000].includes(Number(x.stay)))return alert('日当・宿泊費を選択してください。');
+ let prev=db.daily[selected];if(JSON.stringify(prev)!==JSON.stringify(x))log('業務日報の保存・追記',prev??null,x);db.daily[selected]=clone(x);reportDraft=null;persist()
+}
+function renderDaily(){
+ let a=epoch(selected),b=a+D,x=reportDraft||reportFrom(db.daily[selected],selected);reportDraft=x;
+ let rs=ordered(present(db.records,a,b)),distance=dailyDistance(x),prev=latestOdo(a,x.vehicle);
+ let cargoRows=x.cargo.map(c=>{let deliveries=x.stops.filter(p=>p.kind==='納品'&&p.cargoId===c.id),out=deliveries.reduce((z,p)=>z+(num(p.qty)??0),0),left=(num(c.qty)??0)-out;return '<article class="item"><b>'+esc(c.name||'品名未確認')+'</b><p>積込 '+esc(c.qty)+' '+esc(c.unit)+' ／ 納品 '+esc(out)+' '+esc(c.unit)+' ／ 残り '+esc(left)+' '+esc(c.unit)+'</p>'+(left<0?'<p class="error">納品数が積込数を超えています。</p>':'')+button('品目編集','editCargo','data-id="'+esc(c.id)+'"')+'</article>'}).join('');
+ let stopRows=x.stops.map(p=>'<article class="item"><div class="row"><b>'+esc(p.kind)+'：'+esc(p.name||'訪問先未確認')+'</b><div style="flex:0">'+button('編集','editStop','data-id="'+esc(p.id)+'"')+'</div></div><p>'+esc(p.address||'住所未確認')+(p.qty!==''&&p.qty!=null?'／数量 '+esc(p.qty):'')+'</p><p class="muted">'+esc(p.note||'')+'</p><div class="row">'+mapLink(p.address||p.name,p.gps)+button('お気に入り','favorite','data-id="'+esc(p.id)+'"')+'</div></article>').join('');
+ let visits=Object.entries(db.daily).flatMap(([k,v])=>Array.isArray(v.stops)?v.stops.map(p=>({...p,date:k})):[]).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,30);
+ $('main').innerHTML='<section class="card"><h2>業務日報</h2>'+dateBox()+reportFields(x)+'<p class="muted">'+(prev?'前回帰着メーター '+km(prev.value)+'（'+prev.date+'）を新規日報に引き継ぎ。確認・訂正可。':'前回メーター未確認。')+'</p><div class="metrics">'+metric('走行距離',km(distance))+metric('日当＋宿泊費',yen(Number(x.trip||0)+Number(x.stay||0)))+'</div>'+button('日報を保存','saveReport','','primary')+'</section><section class="card"><div class="section-head"><h2>積荷明細</h2>'+button('＋ 品目','editCargo')+'</div>'+cargoRows+(!x.cargo.length?'<p class="empty">品目を登録すると納品残数を確認できます。</p>':'')+'<div class="divider"></div><div class="section-head"><h2>積込・納品・経由地</h2>'+button('＋ 地点','editStop')+'</div>'+stopRows+(!x.stops.length?'<p class="empty">複数地点の登録ができます。</p>':'')+'<p class="muted">明細を追加・編集すると日報の内容もまとめて保存します。</p></section><section class="card"><h2>訪問先履歴・お気に入り</h2>'+db.favorites.map(f=>'<article class="item"><b>'+esc(f.name)+'</b><p>'+esc(f.address)+'</p><div class="row">'+button('この地点を使う','useFavorite','data-id="'+esc(f.id)+'"')+mapLink(f.address||f.name)+'</div></article>').join('')+visits.map(v=>'<article class="item"><b>'+esc(v.name)+'</b><p class="muted">'+esc(v.date)+' '+esc(v.kind)+' '+esc(v.address)+'</p>'+mapLink(v.address||v.name)+'</article>').join('')+(!db.favorites.length&&!visits.length?'<p class="empty">まだ訪問先はありません。</p>':'')+'</section><section class="card"><h2>運行記録（自動連動）</h2>'+rs.map(r=>'<div class="item"><b>'+esc(r.type)+'</b>　'+fmt(r.start)+(INTERVAL.includes(r.type)?' ～ '+fmt(r.end):'')+(r.place?'　'+esc(r.place):'')+' '+mapLink(r.place,r.gps)+'</div>').join('')+(!rs.length?'<p class="empty">記録なし</p>':'')+'<div class="divider"></div>'+button('日報テキスト出力','dailyText')+'</section>'
+}
+function editCargo(id){
+ let x=readReport();reportDraft=x;let c=x.cargo.find(p=>p.id===id);
+ dlg(c?'品目編集':'積荷を追加',labels('品名',inp('cName',c?.name))+labels('積込数量',inp('cQty',c?.qty,'number','min="0" step="any"'))+labels('単位（個・袋・tなど）',inp('cUnit',c?.unit||'個'))+labels('備考',inp('cNote',c?.note)),()=>{
+ let n=num($('cQty').value);if(!$('cName').value.trim()||n==null||n<0||!$('cUnit').value.trim())throw Error('品名・0以上の数量・単位を確認してください。');let delivered=x.stops.filter(p=>p.cargoId===id&&p.kind==='納品').reduce((s,p)=>s+(num(p.qty)??0),0);if(n<delivered)throw Error('積込数量は登録済み納品数以上にしてください。');let z={id:id??uid(),name:$('cName').value.trim(),qty:n,unit:$('cUnit').value.trim(),note:$('cNote').value};if(c)Object.assign(c,z);else x.cargo.push(z);$('dlg').close();saveDraft()
+ })
+}
+function editStop(id,fill){
+ let x=readReport();reportDraft=x;let p=x.stops.find(q=>q.id===id)||fill;
+ dlg(id?'訪問先編集':'訪問先を追加',labels('種類',sel('pKind',['積込','納品','経由','その他'],p?.kind||'納品'))+labels('訪問先名',inp('pName',p?.name))+labels('住所・市町村・町名',inp('pAddress',p?.address))+labels('納品する品目（任意）',sel('pCargo',[['','未選択'],...x.cargo.map(c=>[c.id,c.name+'（'+c.unit+'）'])],p?.cargoId||''))+labels('数量（任意）',inp('pQty',p?.qty,'number','min="0" step="any"'))+labels('備考',inp('pNote',p?.note)),()=>{
+ let name=$('pName').value.trim(),kind=$('pKind').value,cid=$('pCargo').value,qty=num($('pQty').value);if(!name)throw Error('訪問先名を入力してください。');if(qty!=null&&qty<0)throw Error('数量は0以上です。');if(kind==='納品'&&cid){let c=x.cargo.find(c=>c.id===cid),del=x.stops.filter(q=>q.id!==id&&q.kind==='納品'&&q.cargoId===cid).reduce((s,q)=>s+(num(q.qty)??0),0);if(!c||qty==null||del+qty>c.qty)throw Error('納品数量が未入力、または品目の残数を超えています。');}
+ let z={id:id??uid(),kind,name,address:$('pAddress').value.trim(),cargoId:cid,qty:qty??'',note:$('pNote').value};if(id)Object.assign(p,z);else x.stops.push(z);$('dlg').close();saveDraft()
+ })
+}
+function saveDraft(){// 明細ダイアログを閉じた後も入力済み日報を失わない
+ let x=reportDraft;if(!x)return;let a=num(x.odoStart),b=num(x.odoEnd);if(a!=null&&b!=null&&b<a){renderDaily();alert('明細は画面に保持しました。帰着メーターを修正して日報を保存してください。');return}
+ let prev=db.daily[selected];log('積荷・訪問先明細の保存',prev??null,x);db.daily[selected]=clone(x);reportDraft=null;persist()
+}
+function favorite(id){let x=readReport();reportDraft=x;let p=x.stops.find(q=>q.id===id);if(!p)return;if(db.favorites.some(f=>f.name===p.name&&f.address===p.address))return alert('登録済みです。');let f={id:uid(),name:p.name,address:p.address,kind:p.kind};db.favorites.push(f);log('訪問先お気に入り登録',null,f);persist()}
+function ruleKey(v,t){return String(v)+'|'+t}
+function ruleFor(v,t){return db.rules[ruleKey(v,t)]||{}}
+function currentMileage(vehicle){let manual=num(db.rules['odo|'+vehicle]?.km),past=latestOdo(Infinity,vehicle)?.value,maintenance=db.maintenance.filter(x=>x.vehicle===vehicle&&num(x.km)!=null).map(x=>num(x.km));let arr=[manual,past,...maintenance].filter(x=>x!=null);return arr.length?Math.max(...arr):null}
+function maintStatus(r){
+ let rule=ruleFor(r.vehicle,r.type),d=isDate(r.nextDate)?epoch(r.nextDate):null,k=num(r.nextKm);
+ if(d==null&&isDate(r.date)&&num(rule.days)>0)d=epoch(r.date)+Number(rule.days)*D;
+ if(k==null&&num(r.km)!=null&&num(rule.km)>0)k=num(r.km)+Number(rule.km);
+ let current=currentMileage(r.vehicle),diffD=d==null?null:Math.round((d-epoch(day(now())))/D),diffK=k==null||current==null?null:k-current,nearDays=num(rule.warnDays)??7,nearKm=num(rule.warnKm)??1000;
+ let color=diffD!=null&&diffD<0||diffK!=null&&diffK<0?'red':diffD!=null&&diffD<=nearDays||diffK!=null&&diffK<=nearKm?'yellow':d==null||k==null||current==null?'gray':'green';
+ return {color,text:'次回日 '+(d==null?'要確認':day(d))+(diffD!=null?'（'+diffD+'日）':'')+' ／ 次回距離 '+km(k)+(diffK!=null?'（残り '+km(diffK)+'）':'')+(k!=null&&current==null?'・現在距離未確認':'')};
+}
+function renderMaintenance(){
+ let vehicles=[...new Set(['130',maintVehicle,...db.maintenance.map(r=>r.vehicle),...Object.keys(db.rules).filter(k=>k.startsWith('odo|')).map(k=>k.slice(4))])],rs=db.maintenance.filter(r=>r.vehicle===maintVehicle).sort((a,b)=>String(b.date).localeCompare(String(a.date))),latest=rs.filter((r,i)=>rs.findIndex(x=>x.type===r.type)===i);
+ $('main').innerHTML='<section class="card"><h2>車両整備管理</h2><div class="row">'+sel('maintVehicle',vehicles,maintVehicle)+button('車両を追加／選択','selectVehicle')+'</div><p style="margin:10px 0">'+esc(maintVehicle)+'号車　現在確認距離：<b>'+km(currentMileage(maintVehicle))+'</b></p><div class="row">'+button('現在距離・交換基準','editRule')+button('＋ 整備追加','editMaint','','primary')+'</div></section><section class="card"><h2>次回の整備目安</h2>'+MT.map(t=>{let r=latest.find(x=>x.type===t);if(!r)return flag('gray',t,'整備履歴・基準を登録してください。');let st=maintStatus(r);return flag(st.color,t,st.text)}).join('')+'</section><section class="card"><h2>整備履歴</h2>'+rs.map(r=>'<article class="item"><div class="row"><div><b>'+esc(r.type)+'</b><p>'+esc(r.date)+' ／ '+km(num(r.km))+'</p></div><div style="flex:0">'+button('編集','editMaint','data-id="'+esc(r.id)+'"')+'</div></div><p>'+esc(r.content||'')+'</p><p class="muted">'+esc(r.parts||'')+' '+esc(r.shop||'')+' '+(num(r.cost)!=null?yen(num(r.cost)):'')+'</p><p>'+esc(r.note||'')+'</p></article>').join('')+(!rs.length?'<p class="empty">整備記録なし</p>':'')+'</section>'
+}
+function editMaint(id){
+ let r=db.maintenance.find(x=>x.id===id),x=r||{vehicle:maintVehicle,date:day(now())},fields=[['vehicle','車両番号','text'],['date','整備日','date'],['km','走行距離 km','number'],['content','整備内容','text'],['parts','交換部品','text'],['shop','整備場所','text'],['cost','費用 円','number'],['note','備考','text'],['nextDate','次回予定日','date'],['nextKm','次回予定距離 km','number']];
+ dlg(id?'整備記録を編集':'整備記録を追加',labels('整備種別',sel('mt', [...new Set([...MT,x.type].filter(Boolean))],x.type||MT[0]))+fields.map(([k,l,t])=>labels(l,inp('m_'+k,x[k],t,t==='number'?'min="0" step="any"':''))).join('')+labels('修正理由（編集時必須）',inp('mwhy','')),()=>{
+ let z={...x,id:id??uid(),type:$('mt').value};for(let [k]of fields)z[k]=$('m_'+k).value.trim();
+ if(!z.vehicle||!isDate(z.date))throw Error('車両番号と整備日を入力してください。');if(z.date>day(now()))throw Error('整備日が未来です。');for(let k of ['km','cost','nextKm'])if(z[k]!==''&&(num(z[k])==null||num(z[k])<0))throw Error(k+' の数値は0以上で入力してください。');if(z.nextDate&&(!isDate(z.nextDate)||z.nextDate<z.date))throw Error('次回予定日が整備日より前です。');if(num(z.nextKm)!=null&&num(z.km)!=null&&num(z.nextKm)<num(z.km))throw Error('次回予定距離が整備時の距離より少ないです。');let reason=$('mwhy').value.trim();if(id&&!reason)throw Error('修正理由を入力してください。');log(reason||'整備記録の追加',r??null,z);if(r)Object.assign(r,z);else db.maintenance.push(z);maintVehicle=z.vehicle;$('dlg').close();persist()
+ })
+}
+function editRule(){let v=maintVehicle,t=MT[0];function fill(){let r=ruleFor(v,$('ruleType').value);for(let k of ['days','km','warnDays','warnKm'])$('r_'+k).value=r[k]??''}
+ dlg(v+'号車 交換基準',labels('現在のメーター km（確認値）',inp('rOdo',db.rules['odo|'+v]?.km,'number','min="0" step="1"'))+labels('整備種別',sel('ruleType',MT,t))+['days','km','warnDays','warnKm'].map((k,i)=>labels(['交換間隔 日','交換間隔 km','接近通知 日（初期7日）','接近通知 km（初期1,000km）'][i],inp('r_'+k,'','number','min="0" step="1"'))).join('')+'<p class="muted">交換基準はメーカー・会社の指示を登録。未設定は要確認。</p>',()=>{
+ let type=$('ruleType').value,key=ruleKey(v,type),x={};for(let k of ['days','km','warnDays','warnKm']){let n=num($('r_'+k).value);if(n!=null&&n<0)throw Error('交換・接近基準は0以上です。');x[k]=n}let odo=num($('rOdo').value);if(odo!=null&&odo<0)throw Error('現在距離は0以上です。');log('整備交換基準を設定',db.rules[key]??null,x);db.rules[key]=x;if(odo!=null)db.rules['odo|'+v]={km:odo,at:now()};$('dlg').close();persist()
+ });$('ruleType').onchange=fill;fill()
+}
+function selectVehicle(){dlg('車両番号を選択',labels('車両番号',inp('vNum',maintVehicle)),()=>{let v=$('vNum').value.trim();if(!v)throw Error('車両番号を入力してください。');maintVehicle=v;$('dlg').close();render()})}
+function renderSettings(){
+ $('main').innerHTML='<section class="card"><h2>勤務・会社休日設定</h2><p class="muted">法定残業ではなく所定超過の参考値用。変形労働時間制や法定休日などは別途確認が必要。</p>'+labels('1日の所定労働時間（時間・未設定可）',inp('normalHours',db.settings.normalHours,'number','min="0" max="24" step="0.25"'))+'<label><input type="checkbox" id="calConfirmed" '+(db.settings.calendarConfirmed?'checked':'')+'> 所定時間・会社カレンダーを確認済み（個々の日の区分も登録）</label>'+button('勤務設定を保存','saveSettings','','primary')+'<div class="divider"></div><h3>会社カレンダー</h3>'+dateBox()+calendar(selected)+labels(selected+' の勤務区分',sel('holiday',[['','未確認'],['出勤日','出勤日'],['休日','会社休日（赤日）']],db.holidays[selected]||''))+button('選択日の区分を保存','saveHoliday')+'<p class="muted">日曜・祝日も会社の実際の休日と一致するとは限らないため、自動確定しません。写真読み取りは未実装です。</p></section><section class="card"><h2>GPS設定</h2><label><input type="checkbox" id="gpsSetting" '+(db.settings.gps?'checked':'')+'> 始業・終業・荷積み・荷卸し時にGPS座標と住所を取得する（端末権限が必要）</label><p class="notice">GPS取得に失敗しても時刻は保存します。住所取得に失敗した場合は座標を保持し、編集で追記できます。有効にすると住所検索のため座標をOpenStreetMapのNominatimへ送信します。Googleマップは押した時だけ開きます。</p>'+button('GPS設定を保存','saveGPS')+'</section><section class="card"><h2>判定の方針</h2><p>通常基準の目安を表示し、例外の適用を自動確定しません。記録がない時間を休憩に変更しません。公式記録・会社の制度・労使協定と照合してください。</p><p><a href="https://driver-roudou-jikan.mhlw.go.jp/truck/notice" target="_blank" rel="noopener">厚生労働省の公式基準</a></p></section>'
+}
+function download(name,data,type='application/json'){let blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000)}
+function backup(){download('130-v07-'+day(now())+'-'+pad(date(now()).getUTCHours())+pad(date(now()).getUTCMinutes())+'.json',JSON.stringify(db,null,2))}
+const csvCell=x=>{let s=String(x??'');if(/^[=+@\-\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+function csv(name,rows){download(name,'\uFEFF'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8')}
+function exportRecords(){csv('130-運行記録-'+day(now())+'.csv',[['ID','種別','開始（JST）','終了（JST）','区分','場所','備考','緯度','経度'],...ordered(db.records).map(r=>[r.id,r.type,fmt(r.start),r.end==null?'未終了':fmt(r.end),regionOf(r),r.place,r.note,r.gps?.lat,r.gps?.lon])])}
+function exportSummary(){let [a,b]=periodBounds();let rows=[['日付','集計方式','区分','拘束分（暫定）','実労働分（記録）','運転分','休憩分','休息分','フェリー分','深夜分','未分類分','所定超過分（参考）','会社休日労働分（参考）','距離km','日当円','宿泊費円']];for(let p=a;p<b;p+=D){let s=stats(p,p+D,aggRegion,aggMode);rows.push([day(p),aggMode,aggRegion,...[s.binding,s.work,s.drive,s.breaks,s.resting,s.boat,s.night,s.gap,s.extra,s.holidayWork].map(x=>x==null?'要確認':Math.floor(x/M)),s.distanceCount?s.distance:'未確認',s.allowance,s.lodging])}csv('130-集計-'+day(a)+'_'+day(b-1)+'.csv',rows)}
+function dailyText(){let x=readReport(),a=epoch(selected),b=a+D,s=stats(a,b),rs=ordered(present(db.records,a,b));let text=['130号車 業務日報 '+selected,'区分：'+x['区分'],'出発地：'+(x['出発地']||'未確認'),'経由地：'+(x['経由地']||'未確認'),'積込：'+(x['積込先・品名・数量']||'未確認'),'納品：'+(x['納品先']||'未確認'),'走行距離：'+km(dailyDistance(x)),'費用：'+yen(Number(x.trip||0)+Number(x.stay||0)),'特記事項：'+(x['特記事項']||'なし'),'拘束（暫定）：'+dur(s.binding),'運転：'+dur(s.drive),'作業（記録分）：'+dur(s.work),'休憩：'+dur(s.breaks),'未分類：'+dur(s.gap),'','【積荷】',...x.cargo.map(c=>c.name+' '+c.qty+c.unit),'【訪問先】',...x.stops.map(p=>p.kind+' '+p.name+' '+(p.address||'')+' '+(p.qty??'')),'【記録】',...rs.map(r=>fmt(r.start)+' '+r.type+(INTERVAL.includes(r.type)?' ～ '+fmt(r.end):'')+' '+(r.place||''))].join('\n');download('130-日報-'+selected+'.txt',text,'text/plain;charset=utf-8')}
+function merged(incoming){
+ let out=clone(db),added=0,duplicates=0,conflicts=[],changes=[];for(let k of ['records','maintenance','trips','favorites']){let idx=new Map(out[k].map(v=>[v.id,v]));for(let r of incoming[k]){let exists=idx.get(r.id);if(exists){if(JSON.stringify(exists)===JSON.stringify(r))duplicates++;else conflicts.push(k+' ID '+r.id);continue}
+ if(k==='records'){let sig=q=>[q.type,q.start,q.end,q.place||''].join('|');if(out.records.some(q=>sig(q)===sig(r))){duplicates++;continue}let overlap=out.records.find(q=>((TASKS.includes(r.type)||r.type==='休息')&&(TASKS.includes(q.type)||q.type==='休息')||r.type==='フェリー'&&q.type==='フェリー')&&q.start<(r.end??Infinity)&&r.start<(q.end??Infinity));if(overlap){conflicts.push('時間重複 '+r.type+' '+fmt(r.start));continue}}
+ if(k==='trips'&&out.trips.some(q=>q.start<(r.end??Infinity)&&r.start<(q.end??Infinity))){conflicts.push('本州便の時間重複');continue}
+ out[k].push(clone(r));idx.set(r.id,r);added++}}
+ for(let k of ['daily','holidays','rules'])for(let [key,v] of Object.entries(incoming[k])){if(Object.hasOwn(out[k],key)){if(JSON.stringify(out[k][key])===JSON.stringify(v))duplicates++;else conflicts.push(k+' '+key)}else{out[k][key]=clone(v);added++}}
+ let seen=new Set(out.audit.map(a=>a.id||JSON.stringify(a)));for(let a of incoming.audit){let id=a.id||JSON.stringify(a);if(!seen.has(id)){out.audit.push(clone(a));seen.add(id);added++}else duplicates++}
+ let fresh=db.records.length===0&&db.maintenance.length===0&&Object.keys(db.daily).length===0&&db.trips.length===0&&Object.keys(db.holidays).length===0&&Object.keys(db.rules).length===0;
+ if(fresh&&incoming.schema===7)out.settings={...out.settings,...incoming.settings};else changes.push('現在の設定を優先');
+ return {out,added,duplicates,conflicts,changes}
+}
+function offerRestore(raw,source){try{
+ let incoming=normalize(raw),m=merged(incoming);restorePending={incoming,source};
+ dlg('復元内容の確認','<div class="notice">'+esc(source)+'：運行 '+incoming.records.length+'件／整備 '+incoming.maintenance.length+'件／日報 '+Object.keys(incoming.daily).length+'日／本州便 '+incoming.trips.length+'件</div>'+kv('新規追加予定',m.added+'件')+kv('重複スキップ',m.duplicates+'件')+kv('競合スキップ',m.conflicts.length+'件')+(m.conflicts.length?'<p class="error">競合は既存を優先し取り込みません。</p><p class="muted">'+m.conflicts.slice(0,20).map(esc).join('<br>')+'</p>':'')+'<p>旧版・既存データは削除せずに統合します。先に現在のJSONをバックアップしてください。</p>'+button('現在のJSONを退避','backup'),()=>{
+ let check=merged(incoming);if(loadError)throw Error('読み込みエラー中の上書きはできません。壊れた保存領域を別途確認してください。');if(!confirm('新規 '+check.added+'件を統合しますか？'))return;db=check.out;log('バックアップ復元：'+source,null,{added:check.added,duplicates:check.duplicates,conflicts:check.conflicts});restorePending=null;$('dlg').close();persist();alert('復元：追加 '+check.added+'件／重複 '+check.duplicates+'件／競合 '+check.conflicts.length+'件。')
+ })
+ }catch(e){alert('復元できません：'+e.message+' 元データは変更していません。')}}
+async function restoreFile(f){if(!f)return;if(f.size>20*1024*1024)return alert('20MBを超えるファイルは本試作では読み込めません。');try{offerRestore(JSON.parse(await f.text()),f.name)}catch(e){alert('JSONを読み込めません。対応するバックアップを選択してください。')}}
+function oldData(){try{let raw=localStorage.getItem(OLD);if(!raw)return alert('同じ保存領域にVer.0.6が見つかりません。旧版のJSONバックアップを選択してください。');offerRestore(JSON.parse(raw),'Ver.0.6 端末内記録')}catch(e){alert('Ver.0.6の読込に失敗しました。JSONバックアップをご利用ください。')}}
+function renderData(){let warnings=getConflicts();$('main').innerHTML='<section class="card"><h2>端末内保存・バックアップ</h2><p class="notice">'+esc(loadError||(!storageOK?'保存失敗：画面上の記録はJSONで退避できます。':'自動保存先はこのブラウザの保存領域です。ファイル移動・閲覧アプリ変更・履歴消去等で利用できなくなる場合があります。'))+'</p>'+kv('運行記録',db.records.length+'件')+kv('整備記録',db.maintenance.length+'件')+kv('日報',Object.keys(db.daily).length+'日')+kv('修正履歴',db.audit.length+'件')+kv('本州便',db.trips.length+'件')+kv('最終保存',db.saved?fmt(db.saved):'未保存')+'<div class="divider"></div><div class="row">'+button('JSONバックアップ','backup','','primary')+button('記録CSV出力','exportRecords')+'</div><div class="divider"></div><h3>復元・旧版引き継ぎ</h3><label>JSONファイルを選択<input type="file" id="restoreFile" accept=".json,application/json"></label>'+button('同じ端末のVer.0.6から取り込み','oldData')+'<p class="muted">同一ブラウザ保存領域の旧版のみ直接取得可。'+(oldAvailable?'旧版の保存データを検出しました。':'この保存領域では未検出。')+' 旧版のバックアップJSONで引継ぎ可能。復元前に件数・重複・競合を確認します。旧版は上書きしません。</p></section><section class="card"><h2>データの確認</h2>'+(warnings.length?warnings.map(w=>flag('yellow','記録要確認',w)).join(''):'<p class="muted">明らかな開放区間重複は検出されていません。内容の完全性・正確性は正式記録と照合してください。</p>')+'<p class="notice">このアプリは試作です。iPhoneのファイルプレビューでJavaScriptや保存が制限される場合があります。正式記録を別途残し、JSONを定期退避してください。</p></section>'}
+function getConflicts(){let arr=[],open=db.records.filter(r=>(TASKS.includes(r.type)||r.type==='休息')&&r.end==null);if(open.length>1)arr.push('同時に複数の作業・休息が計測中です。時刻編集で修正してください。');for(let s of getShifts())if(s.incomplete)arr.push(fmt(s.start)+'：終業未確認のまま次の始業が存在します。');let orderedR=ordered(db.records.filter(r=>TASKS.includes(r.type)||r.type==='休息'));for(let i=1;i<orderedR.length;i++)if(orderedR[i-1].start<(orderedR[i].end??Infinity)&&orderedR[i].start<(orderedR[i-1].end??Infinity)){arr.push('時間重複：'+fmt(orderedR[i].start)+' '+orderedR[i].type);if(arr.length>15)break}return arr}
+function changePage(p){if(!PAGES.includes(p))return;if(page==='業務日報'&&p!=='業務日報'&&$('dRegion')){reportDraft=readReport();if(JSON.stringify(reportDraft)!==JSON.stringify(reportFrom(db.daily[selected],selected))&&!confirm('未保存の日報入力があります。画面を移動しても入力は一時保持されますが、ファイルを閉じる前に日報保存してください。移動しますか？'))return}page=p;render();window.scrollTo(0,0)}
+function chooseDay(d){if(!isDate(d))return;if(page==='業務日報'&&$('dRegion')){let current=readReport();if(JSON.stringify(current)!==JSON.stringify(reportFrom(db.daily[selected],selected))&&!confirm('未保存の日報を破棄して日付を変更しますか？')){ $('selectedDate').value=selected;return }}selected=d;reportDraft=null;render()}
+document.addEventListener('click',e=>{
+ let b=e.target.closest('button[data-action]');if(!b)return;let act=b.dataset.action;try{switch(act){
+ case'page':changePage(b.dataset.page);break;
+ case'record':doAction(b.dataset.type);break;
+ case'cancel':$('dlg').close();restorePending=null;break;
+ case'region':db.settings.region=$('region').value;persist();break;
+ case'tripStart':if(tripOpen())alert('継続中の本州便があります。');else tripEdit(null,true);break;
+ case'tripEnd':tripEnd();break;
+ case'editTrip':tripEdit(b.dataset.id);break;
+ case'editRecord':editRecord(b.dataset.id);break;
+ case'pickDay':chooseDay(b.dataset.day);break;
+ case'month':{let dt=date(epoch(selected.slice(0,7)+'-01'));dt.setUTCMonth(dt.getUTCMonth()+Number(b.dataset.delta));chooseDay(day(dt.getTime()-JST));break}
+ case'saveReport':saveReport();break;
+ case'editCargo':editCargo(b.dataset.id);break;
+ case'editStop':editStop(b.dataset.id);break;
+ case'favorite':favorite(b.dataset.id);break;
+ case'useFavorite':editStop(null,db.favorites.find(f=>f.id===b.dataset.id));break;
+ case'dailyText':dailyText();break;
+ case'editMaint':editMaint(b.dataset.id);break;
+ case'editRule':editRule();break;
+ case'selectVehicle':selectVehicle();break;
+ case'saveSettings':{let n=num($('normalHours').value);if(n!=null&&(n<0||n>24))return alert('所定時間は0〜24時間で入力してください。');let prev=clone(db.settings);db.settings.normalHours=n;db.settings.calendarConfirmed=$('calConfirmed').checked;log('勤務設定変更',prev,db.settings);persist();break}
+ case'saveHoliday':{let before=db.holidays[selected]??null,v=$('holiday').value;if(v)db.holidays[selected]=v;else delete db.holidays[selected];log('会社休日区分 '+selected,before,v||null);persist();break}
+ case'saveGPS':db.settings.gps=$('gpsSetting').checked;persist();break;
+ case'backup':backup();break;
+ case'exportRecords':exportRecords();break;
+ case'exportSummary':exportSummary();break;
+ case'oldData':oldData();break;
+ }}catch(e){alert('処理できません：'+e.message)}});
+document.addEventListener('change',e=>{let x=e.target;if(x.id==='selectedDate'){chooseDay(x.value)}else if(x.id==='period'){period=x.value;renderSummary()}else if(x.id==='aggMode'){aggMode=x.value;renderSummary()}else if(x.id==='aggRegion'){aggRegion=x.value;renderSummary()}else if(x.id==='maintVehicle'){maintVehicle=x.value;renderMaintenance()}else if(x.id==='restoreFile'){restoreFile(x.files[0]);x.value=''}})
+document.addEventListener('input',e=>{if(page==='業務日報'&&$('dRegion')&&e.target.closest('main'))reportDraft=readReport()})
+window.addEventListener('resize',syncHeader);
+try{render();setInterval(tick,1000)}catch(e){$('main').textContent='初期表示に失敗しました：'+e.message;console.error(e)}
+</script>
+</body>
+</html>
